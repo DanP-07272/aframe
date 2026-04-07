@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+  </head>
+  <body>
+    <a-scene>
+
+      <!-- 카메라 -->
+      <a-entity position="0 1.6 0">
+        <a-camera></a-camera>
+      </a-entity>
+
+      <!-- 1층 (radius 10) -->
+      <a-sphere position="10 1.6 0" color="black"></a-sphere>
+      <a-sphere position="7.07 1.6 7.07" color="white"></a-sphere>
+      <a-sphere position="0 1.6 10" color="black"></a-sphere>
+      <a-sphere position="-7.07 1.6 7.07" color="white"></a-sphere>
+      <a-sphere position="-10 1.6 0" color="black"></a-sphere>
+      <a-sphere position="-7.07 1.6 -7.07" color="white"></a-sphere>
+      <a-sphere position="0 1.6 -10" color="black"></a-sphere>
+      <a-sphere position="7.07 1.6 -7.07" color="white"></a-sphere>
+
+      <!-- 2층 (radius 20) -->
+      <a-sphere position="20 1.6 0" color="white"></a-sphere>
+      <a-sphere position="14.14 1.6 14.14" color="black"></a-sphere>
+      <a-sphere position="0 1.6 20" color="white"></a-sphere>
+      <a-sphere position="-14.14 1.6 14.14" color="black"></a-sphere>
+      <a-sphere position="-20 1.6 0" color="white"></a-sphere>
+      <a-sphere position="-14.14 1.6 -14.14" color="black"></a-sphere>
+      <a-sphere position="0 1.6 -20" color="white"></a-sphere>
+      <a-sphere position="14.14 1.6 -14.14" color="black"></a-sphere>
+
+      <a-sky color="#ECECEC"></a-sky>
+
+      <script>
+        setInterval(() => {
+          document.querySelectorAll('a-sphere').forEach(s => {
+            let c = s.getAttribute('color');
+            s.setAttribute('color', c === 'black' ? 'white' : 'black');
+          });
+        }, 3000);
+      </script>
+
+    </a-scene>
+  </body>
+</html>
